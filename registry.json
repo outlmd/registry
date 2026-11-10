@@ -2,14 +2,14 @@
   "$schema": "https://plugins.outl.app/schema/registry-v1.json",
   "$comment": "Official outl plugin index — the day-zero 'store'. Clients read this file from https://plugins.outl.app/registry.json (served statically via Netlify). No server, no API: a versioned JSON file. Add a plugin via PR; see README.md.",
   "version": 1,
-  "updated": "2026-06-27",
+  "updated": "2026-11-10",
   "plugins": [
     {
       "id": "app.outl.examples.bars",
       "name": "Bar Chart",
       "description": "Turns a ```bars fence of `label: number` lines into a mini bar chart. A demo of a rich content-transformer that renders self-contained HTML in a sandboxed iframe (GUI only).",
       "author": "Avelino",
-      "repository": "github:avelino/outl/examples/bars",
+      "repository": "github:outlmd/outl/examples/bars",
       "category": "formatting",
       "keywords": [
         "content-transformer:rich"
@@ -28,7 +28,7 @@
       "name": "ASCII Box",
       "description": "Wraps the body of a ```box fence in a drawn ASCII box. A tiny demo of a text content-transformer that renders on every client, TUI included.",
       "author": "Avelino",
-      "repository": "github:avelino/outl/examples/box",
+      "repository": "github:outlmd/outl/examples/box",
       "category": "formatting",
       "keywords": [
         "content-transformer:text"
@@ -47,7 +47,7 @@
       "name": "Confetti on Done",
       "description": "Throws confetti every time you mark a block DONE. A tiny visual demo of the op-hook + ui.effect surface.",
       "author": "Avelino",
-      "repository": "github:avelino/outl/examples/confetti",
+      "repository": "github:outlmd/outl/examples/confetti",
       "category": "fun",
       "keywords": [
         "op-hook",
@@ -70,7 +70,7 @@
       "name": "Echo Sync",
       "description": "Educational sync-transport skeleton: shows the push/pull contract a real transport implements, with no backend wired in.",
       "author": "Avelino",
-      "repository": "github:avelino/outl/examples/echo-sync",
+      "repository": "github:outlmd/outl/examples/echo-sync",
       "category": "sync",
       "keywords": [
         "sync-transport"
@@ -85,11 +85,46 @@
       ]
     },
     {
+      "id": "app.outl.examples.excalidraw",
+      "name": "Excalidraw",
+      "description": "Renders an Excalidraw scene inline from a ```excalidraw fence: an excalidraw.com share link, an Excalidraw+ scene id, or a pasted .excalidraw file.",
+      "author": "Avelino",
+      "repository": "github:outlmd/outl/examples/excalidraw",
+      "category": "productivity",
+      "keywords": [
+        "excalidraw",
+        "diagram",
+        "drawing",
+        "whiteboard",
+        "svg",
+        "share-link",
+        "content-transformer:rich"
+      ],
+      "capabilities": [
+        "content-transformer:rich",
+        "slash-command",
+        "toolbar-button",
+        "config-schema"
+      ],
+      "permissions": [
+        "read-page",
+        "write-page",
+        "storage:local",
+        "secrets",
+        "network:api.excalidraw.com",
+        "network:json.excalidraw.com"
+      ],
+      "latest": "1.0.0",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    {
       "id": "app.outl.examples.greeter",
       "name": "Greeter",
       "description": "A `greet` slash command that toasts a friendly hello using a user-configurable name. A minimal config-schema demo.",
       "author": "Avelino",
-      "repository": "github:avelino/outl/examples/greeter",
+      "repository": "github:outlmd/outl/examples/greeter",
       "category": "fun",
       "keywords": [
         "config-schema",
@@ -110,7 +145,7 @@
       "name": "Inspire",
       "description": "Fetches a random quote from a public HTTP API and shows it as a notification — the canonical template for any external integration from a plugin.",
       "author": "Avelino",
-      "repository": "github:avelino/outl/examples/inspire",
+      "repository": "github:outlmd/outl/examples/inspire",
       "category": "fun",
       "keywords": [
         "slash-command"
@@ -131,7 +166,7 @@
       "name": "Page Pulse",
       "description": "Counts blocks, open TODOs, and DONEs in the workspace at a glance. A tiny demo of the toolbar-button capability.",
       "author": "Avelino",
-      "repository": "github:avelino/outl/examples/page-pulse",
+      "repository": "github:outlmd/outl/examples/page-pulse",
       "category": "productivity",
       "keywords": [
         "slash-command",
@@ -154,7 +189,7 @@
       "name": "Random Task",
       "description": "Picks one open TODO at random and tells you to focus on it. A tiny demo of the keybinding capability.",
       "author": "Avelino",
-      "repository": "github:avelino/outl/examples/random-task",
+      "repository": "github:outlmd/outl/examples/random-task",
       "category": "productivity",
       "keywords": [
         "slash-command",
@@ -177,7 +212,7 @@
       "name": "TODO Archiver",
       "description": "Moves DONE blocks to an archive page on demand, keeping working pages focused on what's still open.",
       "author": "Avelino",
-      "repository": "github:avelino/outl/examples/todo-archiver",
+      "repository": "github:outlmd/outl/examples/todo-archiver",
       "category": "productivity",
       "keywords": [
         "op-hook",
@@ -207,7 +242,7 @@
       "name": "Word Count",
       "description": "Counts the words in a block as you type and toasts when it crosses a milestone (50/100/250/500). A minimal op-hook demo.",
       "author": "Avelino",
-      "repository": "github:avelino/outl/examples/word-count",
+      "repository": "github:outlmd/outl/examples/word-count",
       "category": "productivity",
       "keywords": [
         "op-hook"
@@ -228,7 +263,7 @@
       "name": "Workspace Stats",
       "description": "A `stats` slash command that counts blocks, TODOs, DONEs and pages across the workspace and toasts the summary. A read-only slash-command demo.",
       "author": "Avelino",
-      "repository": "github:avelino/outl/examples/workspace-stats",
+      "repository": "github:outlmd/outl/examples/workspace-stats",
       "category": "productivity",
       "keywords": [
         "slash-command"

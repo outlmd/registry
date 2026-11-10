@@ -72,7 +72,7 @@ for (const entry of reg.plugins) {
   }
 }
 
-console.log(`built ${ok}/${reg.plugins.length} bundle(s) from avelino/outl@${REF}`);
+console.log(`built ${ok}/${reg.plugins.length} bundle(s) @${REF}`);
 if (skipped.length) {
   console.warn(
     `skipped ${skipped.length}: ${skipped.join(", ")} — their source isn't reachable at @${REF} yet`,
