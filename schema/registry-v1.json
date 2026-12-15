@@ -49,6 +49,11 @@
           "items": { "type": "string" },
           "description": "Declared permissions, mirrored from plugin.json — so users see the ask before installing."
         },
+        "api": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Plugin host API semver range, mirrored from plugin.json `api` (e.g. `^1.1`), so clients can hide or warn about a plugin the installed outl cannot run."
+        },
         "latest": {
           "type": "string",
           "description": "Latest published semver tag (without a leading `v`)."
