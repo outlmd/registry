@@ -46,6 +46,7 @@ Open a PR adding an entry to `registry.json`:
   "keywords": ["todo", "archive"],
   "capabilities": ["op-hook", "slash-command"], // mirror plugin.json — drives discovery filters
   "permissions": ["read-page", "write-page"],   // mirror plugin.json — users see the ask before install
+  "api": "^1.1",                                 // optional; mirror plugin.json `api` (host API range)
   "latest": "1.0.0",
   "versions": ["1.0.0"]                          // published tags, newest last
 }
@@ -54,10 +55,11 @@ Open a PR adding an entry to `registry.json`:
 Rules:
 
 - `id`, `capabilities`, and `permissions` **must** match the plugin's `plugin.json` (the install verifies the manifest anyway).
+- `api` is optional; when set it mirrors plugin.json `api` so clients can hide or warn about plugins the installed outl can't run.
 - `repository` is what `outl plugin install` resolves: `outl plugin install github:user/repo` clones the repo at the newest semver tag (or `…#v1.2.0` to pin one).
 - Keep `versions` newest-last; bump `latest` on a new release.
 
-Entries are validated against `schema/registry-v1.json` in CI.
+Entries are validated against `schema/registry-v1.json` in CI (`npm ci && node scripts/validate.mjs` locally). Ids must be unique and sorted, and `latest` must be the last of `versions`.
 
 ## Installing from the registry
 
