@@ -24,6 +24,8 @@ Pin the bundles to a tag by setting `OUTL_REF` in the Netlify site env (defaults
 | File | Purpose |
 |---|---|
 | `registry.json` | The index every client reads (`https://plugins.outl.app/registry.json`). |
+| `staged.json` | Entries waiting on an unreleased outl. Validated, but no client or build step reads it. |
+| `released-host.json` | Tag, plugin API and capabilities of the latest released outl. Bumped on each outl release. |
 | `schema/registry-v1.json` | JSON Schema the index validates against (CI + editor autocomplete). |
 | `scripts/build.mjs` | Netlify build: downloads each plugin's bundle into `/p/<id>/` (a build artifact, gitignored). |
 | `netlify.toml` | Hosting config — build command, content-type, CORS, cache headers. |
@@ -46,7 +48,7 @@ Open a PR adding an entry to `registry.json`:
   "keywords": ["todo", "archive"],
   "capabilities": ["op-hook", "slash-command"], // mirror plugin.json — drives discovery filters
   "permissions": ["read-page", "write-page"],   // mirror plugin.json — users see the ask before install
-  "api": "^1.1",                                 // optional; mirror plugin.json `api` (host API range)
+  "api": "^1.0",                                 // optional; mirror plugin.json `api` (host API range)
   "latest": "1.0.0",
   "versions": ["1.0.0"]                          // published tags, newest last
 }
@@ -57,7 +59,14 @@ Rules:
 - `id`, `capabilities`, and `permissions` **must** match the plugin's `plugin.json` (the install verifies the manifest anyway).
 - `api` is optional; when set it mirrors plugin.json `api` so clients can hide or warn about plugins the installed outl can't run.
 - `repository` is what `outl plugin install` resolves: `outl plugin install github:user/repo` clones the repo at the newest semver tag (or `…#v1.2.0` to pin one).
+- Every `registry.json` capability must be in `released-host.json`, and `api`, when set, must be satisfied by its `api` (`^1.0` or a plain `1.0`). Otherwise the released app lists the plugin and fails on install.
+- Ids are unique across `registry.json` and `staged.json`.
 - Keep `versions` newest-last; bump `latest` on a new release.
+
+## Staged entries
+
+A plugin that needs a capability or API newer than the released app goes in `staged.json` (same shape as `registry.json`), not in `registry.json`. It is validated but never published: `scripts/build.mjs` reads only `registry.json`, so no `/p/<id>/` bundle is served for it.
+In the release PR, bump `released-host.json` and move the entry to `registry.json`, keeping ids sorted.
 
 Entries are validated against `schema/registry-v1.json` in CI (`npm ci && node scripts/validate.mjs` locally). Ids must be unique and sorted, and `latest` must be the last of `versions`.
 
