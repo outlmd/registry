@@ -2,7 +2,7 @@
   "$schema": "https://plugins.outl.app/schema/registry-v1.json",
   "$comment": "Entries that need an outl newer than the latest release. No client and no build step reads this file. They move to registry.json in the release PR, together with the released-host.json bump.",
   "version": 1,
-  "updated": "2026-12-15",
+  "updated": "2026-12-21",
   "plugins": [
     {
       "id": "app.outl.examples.reader",
@@ -35,6 +35,39 @@
       "latest": "1.0.0",
       "versions": [
         "1.0.0"
+      ]
+    },
+    {
+      "id": "run.avelino.todoist",
+      "name": "Todoist",
+      "description": "Two-way sync between outl task pages and Todoist projects: status, text, dates and deletes. The direction is configurable. Needs plugin API 1.1.",
+      "author": "Avelino",
+      "repository": "github:avelino/outl-plugin-todoist",
+      "category": "productivity",
+      "keywords": [
+        "todoist",
+        "tasks",
+        "sync"
+      ],
+      "capabilities": [
+        "op-hook",
+        "slash-command",
+        "toolbar-button",
+        "config-schema"
+      ],
+      "permissions": [
+        "read-page",
+        "write-page",
+        "submit-op",
+        "read-op-log",
+        "storage:local",
+        "secrets",
+        "network:api.todoist.com"
+      ],
+      "api": "^1.1",
+      "latest": "0.1.0",
+      "versions": [
+        "0.1.0"
       ]
     }
   ]
