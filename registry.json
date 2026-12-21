@@ -2,7 +2,7 @@
   "$schema": "https://plugins.outl.app/schema/registry-v1.json",
   "$comment": "Official outl plugin index — the day-zero 'store'. Clients read this file from https://plugins.outl.app/registry.json (served statically via Netlify). No server, no API: a versioned JSON file. Add a plugin via PR; see README.md.",
   "version": 1,
-  "updated": "2026-12-15",
+  "updated": "2026-12-21",
   "plugins": [
     {
       "id": "app.outl.examples.bars",
@@ -208,6 +208,39 @@
       ]
     },
     {
+      "id": "app.outl.examples.reader",
+      "name": "Reader",
+      "description": "A read-later queue, a calm reader and highlights as blocks. Articles saved with `outl capture --read` become pages you read in a quiet column and mark up. The app fetches the article, so the plugin has no network permission. Needs plugin API 1.1.",
+      "author": "Avelino",
+      "repository": "github:outlmd/outl/examples/reader",
+      "category": "productivity",
+      "keywords": [
+        "page-view",
+        "capture:read-later",
+        "slash-command",
+        "keybinding",
+        "toolbar-button"
+      ],
+      "capabilities": [
+        "page-view",
+        "capture:read-later",
+        "slash-command",
+        "keybinding",
+        "toolbar-button"
+      ],
+      "permissions": [
+        "read-page",
+        "write-page",
+        "submit-op",
+        "storage:local"
+      ],
+      "api": "^1.1",
+      "latest": "1.0.0",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    {
       "id": "app.outl.examples.todo-archiver",
       "name": "TODO Archiver",
       "description": "Moves DONE blocks to an archive page on demand, keeping working pages focused on what's still open.",
@@ -277,6 +310,39 @@
       "latest": "1.0.0",
       "versions": [
         "1.0.0"
+      ]
+    },
+    {
+      "id": "run.avelino.todoist",
+      "name": "Todoist",
+      "description": "Two-way sync between outl task pages and Todoist projects: status, text, dates and deletes. The direction is configurable. Needs plugin API 1.1.",
+      "author": "Avelino",
+      "repository": "github:avelino/outl-plugin-todoist",
+      "category": "productivity",
+      "keywords": [
+        "todoist",
+        "tasks",
+        "sync"
+      ],
+      "capabilities": [
+        "op-hook",
+        "slash-command",
+        "toolbar-button",
+        "config-schema"
+      ],
+      "permissions": [
+        "read-page",
+        "write-page",
+        "submit-op",
+        "read-op-log",
+        "storage:local",
+        "secrets",
+        "network:api.todoist.com"
+      ],
+      "api": "^1.1",
+      "latest": "0.1.0",
+      "versions": [
+        "0.1.0"
       ]
     }
   ]
