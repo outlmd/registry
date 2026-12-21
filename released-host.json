@@ -1,7 +1,7 @@
 {
   "$comment": "Capabilities and plugin API of the latest released outl. The list mirrors the Capability enum in crates/outl-plugins/src/capability.rs of outlmd/outl at this tag. Bump tag, api and capabilities when outl ships a release.",
-  "tag": "v0.14.0",
-  "api": "1.0.0",
+  "tag": "v0.14.0-beta.351",
+  "api": "1.1.0",
   "capabilities": [
     "op-hook",
     "slash-command",
@@ -12,6 +12,10 @@
     "content-transformer:rich",
     "query-provider",
     "sync-transport",
-    "toolbar-button"
+    "toolbar-button",
+    "page-view",
+    "capture:read-later",
+    "bootstrap",
+    "timer"
   ]
 }
