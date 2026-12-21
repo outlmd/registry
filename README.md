@@ -62,6 +62,14 @@ Rules:
 - Every `registry.json` capability must be in `released-host.json`, and `api`, when set, must be satisfied by its `api` (`^1.0` or a plain `1.0`). Otherwise the released app lists the plugin and fails on install.
 - Ids are unique across `registry.json` and `staged.json`.
 - Keep `versions` newest-last; bump `latest` on a new release.
+- `latest` must be the `version` in the plugin's `plugin.json`. The build fails when `latest` is ahead of it, and the previous deploy stays live. When it is behind, the build warns and users see no update.
+
+## Releasing a new version
+
+outl shows an update when `latest` is newer than the installed version, so a fix that ships without a version bump reaches nobody who already has the plugin.
+
+1. In the plugin's repo, bump `version` in `plugin.json`, commit the bundle and push.
+2. Here, set `latest` to that version and append it to `versions`. The push to `main` publishes both.
 
 ## Staged entries
 

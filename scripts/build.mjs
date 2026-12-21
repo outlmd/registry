@@ -33,6 +33,17 @@ const reg = JSON.parse(await readFile(new URL("registry.json", ROOT), "utf8"));
 
 await rm(new URL("p", ROOT), { recursive: true, force: true });
 
+/** The source is reachable and does not have the release the entry announces. */
+class MismatchError extends Error {}
+
+/** Whether version `a` is below `b`. A pre-release of the same version counts as below. */
+function below(a, b) {
+  const core = (v) => String(v).split(/[-+]/)[0].split(".").map(Number);
+  const [x, y] = [core(a), core(b)];
+  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return !(x[i] > y[i]);
+  return a !== b;
+}
+
 /** Download one plugin's bundle into p/<id>/. Throws on a fetch failure. */
 async function buildOne(entry) {
   const base = rawBase(entry.repository);
@@ -41,6 +52,18 @@ async function buildOne(entry) {
 
   const manifestBytes = await get(`${base}/plugin.json`);
   const manifest = JSON.parse(manifestBytes.toString());
+  // Clients offer an update when `latest` is newer than what is installed. An
+  // entry ahead of its plugin would offer one that cannot install.
+  if (manifest.id !== entry.id) {
+    throw new MismatchError(`plugin.json has id "${manifest.id}"`);
+  }
+  if (manifest.version !== entry.latest) {
+    const what = `latest is ${entry.latest} and plugin.json @${REF} has version ${manifest.version}`;
+    if (below(manifest.version, entry.latest)) throw new MismatchError(what);
+    // The author pushed first and the entry follows. Installs already get the
+    // new version, and other plugins must not wait for this entry.
+    console.warn(`  ${entry.id}: ${what}. Bump the entry so users see the update`);
+  }
   await writeFile(new URL("plugin.json", dest), manifestBytes);
 
   const main = manifest.main || "index.js";
@@ -61,12 +84,17 @@ async function buildOne(entry) {
 // artifact and the other bundles are still good. Skip + warn instead.
 let ok = 0;
 const skipped = [];
+const mismatched = [];
 for (const entry of reg.plugins) {
   try {
     await buildOne(entry);
     console.log(`  p/${entry.id}/`);
     ok++;
   } catch (e) {
+    if (e instanceof MismatchError) {
+      mismatched.push(`${entry.id}: ${e.message}`);
+      continue;
+    }
     skipped.push(entry.id);
     console.warn(`  SKIP ${entry.id}: ${e.message}`);
   }
@@ -77,5 +105,12 @@ if (skipped.length) {
   console.warn(
     `skipped ${skipped.length}: ${skipped.join(", ")} — their source isn't reachable at @${REF} yet`,
   );
+}
+// A failed build keeps the previous deploy live, so clients never see an update
+// they cannot install.
+if (mismatched.length) {
+  for (const m of mismatched) console.error(`error: ${m}`);
+  console.error("push the plugin's new version before bumping its registry entry");
+  process.exit(1);
 }
 // Exit 0 even with skips: the index + reachable bundles still deploy.

@@ -19,3 +19,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node scripts/validate.mjs
+      # No entry's `latest` may be ahead of its plugin.json.
+      - run: node scripts/build.mjs
