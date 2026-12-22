@@ -340,10 +340,11 @@
         "network:api.todoist.com"
       ],
       "api": "^1.1",
-      "latest": "0.2.0",
+      "latest": "0.2.1",
       "versions": [
         "0.1.0",
-        "0.2.0"
+        "0.2.0",
+        "0.2.1"
       ]
     }
   ]
